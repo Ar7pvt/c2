@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, useState } from 'react';
+import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 
 interface ThemeContextValue {
   dark: boolean;
@@ -8,7 +8,18 @@ interface ThemeContextValue {
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [dark, setDark] = useState(true);
+  const [dark, setDark] = useState(() => {
+    const saved = localStorage.getItem('c6_theme');
+    if (saved === 'light') return false;
+    if (saved === 'dark') return true;
+    return true;
+  });
+
+  // `index.css` uses `.light body { ... }`, so we toggle `light` on <html>.
+  useEffect(() => {
+    document.documentElement.classList.toggle('light', !dark);
+    localStorage.setItem('c6_theme', dark ? 'dark' : 'light');
+  }, [dark]);
 
   const value = useMemo(
     () => ({

@@ -15,7 +15,7 @@ export default {
         glass: '0 8px 30px rgba(15, 23, 42, 0.6)'
       },
       backgroundImage: {
-        mesh: 'radial-gradient(circle at 20% 20%, rgba(16,185,129,0.25), transparent 40%), radial-gradient(circle at 80% 0%, rgba(59,130,246,0.2), transparent 35%)'
+        mesh: 'radial-gradient(circle at 20% 20%, rgba(65,105,225,0.25), transparent 40%), radial-gradient(circle at 80% 0%, rgba(168,85,247,0.22), transparent 35%)'
       }
     }
   },

@@ -8,12 +8,12 @@ export function ESGReportsPage() {
   async function handleDownload() {
     try {
       setDownloading(true);
-      const role = localStorage.getItem('carbonx_role') || 'company';
+      const role = localStorage.getItem('c6_role') || 'company';
       const blob = await downloadEsgReport(role);
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement('a');
       anchor.href = url;
-      anchor.download = 'carbonx-esg-report.pdf';
+      anchor.download = 'c6-esg-report.pdf';
       anchor.click();
       URL.revokeObjectURL(url);
       setMessage('ESG report downloaded.');
@@ -32,7 +32,7 @@ export function ESGReportsPage() {
         <button
           onClick={handleDownload}
           disabled={downloading}
-          className="mt-4 rounded-lg bg-emerald-500 px-4 py-3 font-semibold text-slate-900 disabled:opacity-60"
+          className="mt-4 rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white hover:bg-blue-500 disabled:opacity-60"
         >
           {downloading ? 'Generating PDF...' : 'Generate ESG Report (PDF)'}
         </button>

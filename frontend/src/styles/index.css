@@ -19,5 +19,5 @@ body {
 }
 
 .metric-card {
-  @apply glass rounded-2xl p-5 hover:border-emerald-300/50 transition-all;
+  @apply glass rounded-2xl p-5 hover:border-blue-400/50 transition-all;
 }

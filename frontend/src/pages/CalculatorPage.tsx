@@ -59,7 +59,7 @@ export function CalculatorPage() {
 
       <section className="metric-card">
         <h3 className="text-xl font-semibold">Emission Summary</h3>
-        <p className="mt-2">Total CO2: <span className="text-emerald-300">{total.toFixed(2)} tCO2e</span></p>
+        <p className="mt-2">Total CO2: <span className="text-blue-300">{total.toFixed(2)} tCO2e</span></p>
         <p>Monthly Emissions: {monthly.toFixed(2)} tCO2e</p>
         <p>Yearly Emissions: {yearly.toFixed(2)} tCO2e</p>
         <p>Industry Comparison: {yearly < 6000 ? 'Better than average' : 'Above average'}</p>

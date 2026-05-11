@@ -1,12 +1,13 @@
 import axios from 'axios';
+import { API_ORIGIN } from '../config';
 import { DashboardSummary } from '../types';
 
 const api = axios.create({
-  baseURL: 'http://localhost:5001/api'
+  baseURL: `${API_ORIGIN}/api`
 });
 
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('carbonx_token');
+  const token = localStorage.getItem('c6_token');
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
@@ -40,11 +41,8 @@ export async function loginOrRegister(payload: {
 }
 
 export async function createProject(formData: FormData) {
-  const { data } = await api.post('/projects', formData, {
-    headers: {
-      'Content-Type': 'multipart/form-data'
-    }
-  });
+  // Let axios set Content-Type with boundary; a bare multipart/form-data header breaks multer.
+  const { data } = await api.post('/projects', formData);
   return data;
 }
 
@@ -54,11 +52,7 @@ export async function fetchProject(projectId: string) {
 }
 
 export async function updateProject(projectId: string, formData: FormData) {
-  const { data } = await api.patch(`/projects/${projectId}`, formData, {
-    headers: {
-      'Content-Type': 'multipart/form-data'
-    }
-  });
+  const { data } = await api.patch(`/projects/${projectId}`, formData);
   return data;
 }
 
@@ -70,6 +64,73 @@ export async function deleteProject(projectId: string) {
 export async function fetchProjects(params?: { category?: string; status?: string }) {
   const { data } = await api.get('/projects', { params });
   return data as Array<any>;
+}
+
+export async function buyCredits(projectId: string, credits: number) {
+  const { data } = await api.post('/market/buy', { projectId, credits });
+  return data;
+}
+
+export async function reviewProject(projectId: string, status: 'approved' | 'rejected' | 'pending') {
+  const { data } = await api.patch(`/projects/${projectId}/review`, { status });
+  return data;
+}
+
+export async function fetchAdminStats() {
+  const { data } = await api.get('/admin/stats');
+  return data;
+}
+
+export async function fetchAdminUsers() {
+  const { data } = await api.get('/admin/users');
+  return data;
+}
+
+export async function patchAdminUser(
+  userId: string,
+  body: { role?: 'company' | 'project-owner' | 'admin'; suspended?: boolean }
+) {
+  const { data } = await api.patch(`/admin/users/${userId}`, body);
+  return data;
+}
+
+export async function fetchAdminProjects() {
+  const { data } = await api.get('/admin/projects');
+  return data;
+}
+
+export async function fetchAdminTransactions() {
+  const { data } = await api.get('/admin/transactions');
+  return data;
+}
+
+export async function fetchAdminFraud() {
+  const { data } = await api.get('/admin/fraud');
+  return data;
+}
+
+export async function fetchAdminSettings() {
+  const { data } = await api.get('/admin/settings');
+  return data;
+}
+
+export async function putAdminSettings(body: {
+  marketplaceFeePercent?: number;
+  listingRulesSummary?: string;
+  auditLogRetentionDays?: number;
+}) {
+  const { data } = await api.put('/admin/settings', body);
+  return data;
+}
+
+export async function postAdminAnnouncement(payload: { title: string; body: string; audience?: string }) {
+  const { data } = await api.post('/admin/announcements', payload);
+  return data;
+}
+
+export async function fetchAdminAnnouncements() {
+  const { data } = await api.get('/admin/announcements');
+  return data;
 }
 
 export default api;

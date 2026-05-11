@@ -7,7 +7,8 @@ const userSchema = new mongoose.Schema(
     password: { type: String, required: true },
     role: { type: String, enum: ['company', 'project-owner', 'admin'], default: 'company' },
     companyName: String,
-    walletCredits: { type: Number, default: 0 }
+    walletCredits: { type: Number, default: 0 },
+    suspended: { type: Boolean, default: false }
   },
   { timestamps: true }
 );

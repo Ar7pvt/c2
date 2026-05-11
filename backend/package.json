@@ -1,5 +1,5 @@
 {
-  "name": "carbonx-exchange-backend",
+  "name": "c6-exchange-backend",
   "version": "1.0.0",
   "private": true,
   "main": "dist/server.js",

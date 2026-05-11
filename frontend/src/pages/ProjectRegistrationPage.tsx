@@ -21,7 +21,7 @@ export function ProjectRegistrationPage() {
     setMessage('');
     setError('');
 
-    if (!localStorage.getItem('carbonx_token')) {
+    if (!localStorage.getItem('c6_token')) {
       setError('You must log in before submitting a project.');
       return;
     }
@@ -133,12 +133,12 @@ export function ProjectRegistrationPage() {
           onChange={(e) => setDocFile(e.target.files?.[0] || null)}
           className="rounded-lg border border-white/20 bg-slate-900/60 p-3"
         />
-        <button className="rounded-lg bg-emerald-500 px-4 py-3 font-semibold text-slate-900">Submit for Verification</button>
+        <button className="rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white hover:bg-blue-500">Submit for Verification</button>
       </form>
-      {message && <p className="mt-3 text-sm text-emerald-300">{message}</p>}
+      {message && <p className="mt-3 text-sm text-blue-300">{message}</p>}
       {createdProjectId && (
         <p className="mt-3 text-sm text-slate-300">
-          Your project is registered. <Link to={`/projects/${createdProjectId}/edit`} className="text-emerald-300 underline">Edit it now</Link> or manage it in the marketplace.
+          Your project is registered. <Link to={`/projects/${createdProjectId}/edit`} className="text-blue-300 underline">Edit it now</Link> or manage it in the marketplace.
         </p>
       )}
       {error && <p className="mt-3 text-sm text-rose-400">{error}</p>}

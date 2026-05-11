@@ -5,7 +5,7 @@ async function uploadToCloudinary(file) {
   const base64 = file.buffer.toString('base64');
   const dataUri = `data:${file.mimetype};base64,${base64}`;
   const uploaded = await cloudinary.uploader.upload(dataUri, {
-    folder: 'carbonx/project-docs',
+    folder: 'c6/project-docs',
     resource_type: 'auto'
   });
 

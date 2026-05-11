@@ -27,10 +27,10 @@ export const AboutPage = () => {
         <p className="mt-4 text-slate-300 font-semibold">Problem it solves</p>
         <ul className="mt-3 space-y-3 text-slate-300">
           <li>
-            <strong className="text-emerald-300">Carbon emissions:</strong> Delivering a comprehensive platform to quantify, analyze, and optimize greenhouse gas emissions across the entire value chain, enabling data-driven sustainability decisions.
+            <strong className="text-blue-300">Carbon emissions:</strong> Delivering a comprehensive platform to quantify, analyze, and optimize greenhouse gas emissions across the entire value chain, enabling data-driven sustainability decisions.
           </li>
           <li>
-            <strong className="text-emerald-300">Sustainability challenges:</strong> It addresses fragmented reporting, lack of verified projects, and unclear pathways to net-zero.
+            <strong className="text-blue-300">Sustainability challenges:</strong> It addresses fragmented reporting, lack of verified projects, and unclear pathways to net-zero.
           </li>
         </ul>
         <p className="mt-4 text-slate-300 font-semibold">How it helps businesses</p>
@@ -81,10 +81,10 @@ export const AboutPage = () => {
               placeholder="Message"
               className="rounded-lg border border-white/20 bg-slate-900/60 p-3"
             />
-            <button type="submit" className="rounded-lg bg-emerald-500 px-4 py-3 font-semibold text-slate-900">
+            <button type="submit" className="rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white hover:bg-blue-500">
               Submit
             </button>
-            {confirmation && <p className="text-emerald-300">{confirmation}</p>}
+            {confirmation && <p className="text-blue-300">{confirmation}</p>}
           </form>
         </div>
 
@@ -92,22 +92,22 @@ export const AboutPage = () => {
           <div>
             <h3 className="text-2xl font-bold">Contact Information</h3>
             <ul className="mt-4 space-y-3 text-slate-300">
-              <li>Email: <a href="mailto:support@c6.com" className="text-emerald-300 hover:underline">support@c6.com</a></li>
-              <li>Phone: <a href="tel:+91XX7XX25251" className="text-emerald-300 hover:underline">+91 XXXXX XXXXX</a></li>
-              <li>Address: <span className="text-emerald-300">Kolkata, West Bengal, India</span></li>
-              <li>Business Hours: <span className="text-emerald-300">Mon–Fri: 9 AM – 6 PM</span></li>
+              <li>Email: <a href="mailto:support@c6.com" className="text-blue-300 hover:underline">support@c6.com</a></li>
+              <li>Phone: <a href="tel:+91XX7XX25251" className="text-blue-300 hover:underline">+91 XXXXX XXXXX</a></li>
+              <li>Address: <span className="text-blue-300">Kolkata, West Bengal, India</span></li>
+              <li>Business Hours: <span className="text-blue-300">Mon–Fri: 9 AM – 6 PM</span></li>
             </ul>
           </div>
           <div>
             <h3 className="text-2xl font-bold">Follow Us</h3>
             <div className="mt-4 flex flex-wrap gap-3 text-sm">
-              <a href="https://www.linkedin.com" target="_blank" rel="noreferrer" className="rounded-lg border border-white/20 px-4 py-2 text-emerald-300 hover:bg-slate-800">
+              <a href="https://www.linkedin.com" target="_blank" rel="noreferrer" className="rounded-lg border border-white/20 px-4 py-2 text-blue-300 hover:bg-slate-800">
                 LinkedIn
               </a>
-              <a href="https://twitter.com" target="_blank" rel="noreferrer" className="rounded-lg border border-white/20 px-4 py-2 text-emerald-300 hover:bg-slate-800">
+              <a href="https://twitter.com" target="_blank" rel="noreferrer" className="rounded-lg border border-white/20 px-4 py-2 text-blue-300 hover:bg-slate-800">
                 X\Twitter
               </a>
-              <a href="https://github.com" target="_blank" rel="noreferrer" className="rounded-lg border border-white/20 px-4 py-2 text-emerald-300 hover:bg-slate-800">
+              <a href="https://github.com" target="_blank" rel="noreferrer" className="rounded-lg border border-white/20 px-4 py-2 text-blue-300 hover:bg-slate-800">
                 GitHub
               </a>
             </div>
@@ -131,12 +131,12 @@ export const AuthPage = () => {
     event.preventDefault();
     try {
       const result = await loginOrRegister({ mode, name, email, password, role });
-      localStorage.setItem('carbonx_token', result.token);
-      localStorage.setItem('carbonx_role', result.user.role);
-      localStorage.setItem('carbonx_name', result.user.name);
-      localStorage.setItem('carbonx_userId', result.user._id || result.user.id);
-      setMessage('Authentication successful. Redirecting to dashboard...');
-      setTimeout(() => navigate('/dashboard'), 1000);
+      localStorage.setItem('c6_token', result.token);
+      localStorage.setItem('c6_role', result.user.role);
+      localStorage.setItem('c6_name', result.user.name);
+      localStorage.setItem('c6_userId', result.user._id || result.user.id);
+      setMessage('Authentication successful. Redirecting to home...');
+      setTimeout(() => navigate('/'), 1000);
     } catch (error) {
       setMessage('Authentication failed. Verify credentials and try again.');
     }
@@ -160,17 +160,10 @@ export const AuthPage = () => {
           <option value="project-owner">Project Owner</option>
           <option value="admin">Admin</option>
         </select>
-        <button className="rounded-lg bg-emerald-500 px-4 py-3 font-semibold text-slate-900">Continue</button>
+        <button className="rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white hover:bg-blue-500">Continue</button>
       </form>
       {message && <p className="mt-3 text-sm text-slate-300">{message}</p>}
     </div>
   );
 };
 
-export const AdminPage = () => (
-  <div className="space-y-4">
-    <h2 className="text-3xl font-bold">Admin Panel</h2>
-    <div className="metric-card">Manage users, verify projects, approve credits, monitor transactions, and investigate anomalies.</div>
-    <div className="metric-card">Fraud detection queue: suspicious volume spikes, repeated wallet transfers, and verification mismatches.</div>
-  </div>
-);

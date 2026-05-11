@@ -174,7 +174,7 @@ export function ProjectEditPage() {
           onChange={(e) => setDocFile(e.target.files?.[0] || null)}
           className="rounded-lg border border-white/20 bg-slate-900/60 p-3"
         />
-        <button className="rounded-lg bg-emerald-500 px-4 py-3 font-semibold text-slate-900">Save Changes</button>
+        <button className="rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white hover:bg-blue-500">Save Changes</button>
         <button
           type="button"
           onClick={() => setShowDeleteConfirm(true)}
@@ -209,7 +209,7 @@ export function ProjectEditPage() {
         </div>
       )}
 
-      {message && <p className="mt-3 text-sm text-emerald-300">{message}</p>}
+      {message && <p className="mt-3 text-sm text-blue-300">{message}</p>}
       {error && <p className="mt-3 text-sm text-rose-400">{error}</p>}
     </div>
   );

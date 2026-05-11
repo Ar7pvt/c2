@@ -11,7 +11,7 @@ export function StatsGrid() {
       {stats.map((stat) => (
         <div key={stat.label} className="metric-card">
           <p className="text-sm text-slate-300">{stat.label}</p>
-          <p className="text-2xl font-bold text-emerald-300">{stat.value}</p>
+          <p className="text-2xl font-bold text-blue-300">{stat.value}</p>
         </div>
       ))}
     </section>

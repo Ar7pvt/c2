@@ -22,11 +22,11 @@ export function RegisterPage() {
         role,
         companyName: role === 'company' ? companyName : undefined
       });
-      localStorage.setItem('carbonx_token', result.token);
-      localStorage.setItem('carbonx_role', result.user.role);
-      localStorage.setItem('carbonx_name', result.user.name);
-      localStorage.setItem('carbonx_userId', result.user._id || result.user.id);
-      navigate('/dashboard');
+      localStorage.setItem('c6_token', result.token);
+      localStorage.setItem('c6_role', result.user.role);
+      localStorage.setItem('c6_name', result.user.name);
+      localStorage.setItem('c6_userId', result.user._id || result.user.id);
+      navigate('/');
     } catch (error) {
       setMessage('Registration failed. Verify details and try again.');
     }
@@ -53,10 +53,10 @@ export function RegisterPage() {
           <option value="project-owner">Project Owner</option>
           <option value="admin">Admin</option>
         </select>
-        <button className="rounded-lg bg-emerald-500 px-4 py-3 font-semibold text-slate-900">Register</button>
+        <button className="rounded-lg bg-blue-600 px-4 py-3 font-semibold text-white hover:bg-blue-500">Register</button>
       </form>
       {message && <p className="mt-3 text-sm text-slate-300">{message}</p>}
-      <p className="mt-3 text-sm text-slate-300">Already have an account? <a href="/login" className="text-emerald-300">Login here</a></p>
+      <p className="mt-3 text-sm text-slate-300">Already have an account? <a href="/login" className="text-blue-300">Login here</a></p>
     </div>
   );
 }

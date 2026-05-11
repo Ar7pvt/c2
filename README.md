@@ -58,7 +58,7 @@ cd ../frontend && npm run dev
 ```
 
 Frontend: `http://localhost:5173`
-Backend: `http://localhost:5000`
+Backend: `http://localhost:5001` (or set `PORT` in `backend/.env`)
 
 ## Key API Endpoints
 

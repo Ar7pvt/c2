@@ -11,10 +11,10 @@ async function exportEsgPdf(req, res) {
 
     const doc = new PDFDocument({ margin: 48, size: 'A4' });
     res.setHeader('Content-Type', 'application/pdf');
-    res.setHeader('Content-Disposition', 'attachment; filename="carbonx-esg-report.pdf"');
+    res.setHeader('Content-Disposition', 'attachment; filename="c6-esg-report.pdf"');
     doc.pipe(res);
 
-    doc.fontSize(22).text('CarbonX Exchange ESG Report', { align: 'left' });
+    doc.fontSize(22).text('C6 Exchange ESG Report', { align: 'left' });
     doc.moveDown(0.5);
     doc.fontSize(10).fillColor('#4B5563').text(`Generated: ${new Date().toISOString()}`);
     doc.text(`Role Context: ${role}`);
